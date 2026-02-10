@@ -27,9 +27,10 @@ class StoreUserRequest extends FormRequest
             'username' => ['required', 'string', 'max:255', 'unique:users,username'],
             'email' => ['required', 'email', 'unique:users,email'],
             'hiring_date' => ['nullable', 'date'],
-            'dui' => ['nullable', 'string', 'regex:/^\d{8}-\d$/', 'unique:users,dui'],
+            'dui' => ['required','string', 'regex:/^\d{8}-\d$/', 'unique:users,dui'],
             'phone_number' => ['nullable', 'string', 'max:255', 'regex:/^[0-9+\-\s()]+$/'],
-            'birth_date' => ['nullable', 'date', 'before:today'],
+            'birth_date' => ['required', 'date', 'before:today'],
         ];
     }
 }
+
